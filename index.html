@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Final Project Website</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Image Masked Name Animation */
+    .name-mask {
+      font-size: 4rem;
+      font-weight: 900;
+      background-image: url("https://images.unsplash.com/photo-1501785888041-af3ef285b470");
+      background-size: 200%;
+      background-position: center;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: moveBg 8s ease-in-out infinite;
+    }
+
+    @keyframes moveBg {
+      0% { background-position: left; }
+      50% { background-position: right; }
+      100% { background-position: left; }
+    }
+
+    /* Map marker animation */
+    .marker {
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 text-gray-800 font-sans relative">
+
+  <!-- Corner Highlights -->
+  <div class="fixed top-0 left-0 w-16 h-16 bg-yellow-300 opacity-30 rounded-full blur-xl pointer-events-none"></div>
+  <div class="fixed top-0 right-0 w-16 h-16 bg-red-300 opacity-30 rounded-full blur-xl pointer-events-none"></div>
+  <div class="fixed bottom-0 left-0 w-16 h-16 bg-green-300 opacity-30 rounded-full blur-xl pointer-events-none"></div>
+  <div class="fixed bottom-0 right-0 w-16 h-16 bg-blue-300 opacity-30 rounded-full blur-xl pointer-events-none"></div>
+
+  <!-- Container for compact width -->
+  <div class="max-w-4xl mx-auto">
+
+    <!-- HERO SECTION (Bond Paper Height) -->
+    <section class="h-[1120px] flex flex-col justify-center items-center text-center px-6 bg-white relative">
+      <img
+        src="myphoto.jpeg"
+        alt="Profile"
+        class="w-32 h-32 rounded-full object-cover shadow-lg mb-4"
+      >
+
+      <h1 class="name-mask mb-4">
+        Mark Daniel M. Conzaga
+      </h1>
+
+      <p class="max-w-xl text-gray-600 text-lg">
+        1st year college<br>
+        BSCoE
+      </p>
+    </section>
+
+    <!-- BUTTON SECTION -->
+    <section class="py-20 bg-gray-50 text-center">
+      <h2 class="text-3xl font-bold mb-8">Explore More</h2>
+
+      <div class="flex justify-center gap-4 mb-10 flex-wrap">
+        <button onclick="showSection('details')" class="px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
+          Personal Details
+        </button>
+        <button onclick="showSection('hobbies')" class="px-6 py-3 bg-green-500 text-white rounded-lg hover:bg-green-600">
+          Hobbies
+        </button>
+        <button onclick="showSection('location')" class="px-6 py-3 bg-purple-500 text-white rounded-lg hover:bg-purple-600">
+          Location
+        </button>
+      </div>
+
+      <!-- PERSONAL DETAILS -->
+      <div id="details" class="hidden max-w-xl mx-auto bg-white p-6 rounded-xl shadow-md">
+        <h3 class="text-xl font-bold mb-4">Personal Details</h3>
+        <p>📛 Name: Mark Daniel M. Conzaga</p>
+        <p>🎓 Course: Bachelor of Science in Computer Engineering</p>
+        <p>💻 Interest: Cats</p>
+      </div>
+
+      <!-- HOBBIES -->
+      <div id="hobbies" class="hidden max-w-xl mx-auto bg-white p-6 rounded-xl shadow-md">
+        <h3 class="text-xl font-bold mb-4">Hobbies</h3>
+        <ul class="list-disc list-inside text-left">
+          <li>Petting cats</li>
+          <li>Playing online games</li>
+          <li>Watching videos</li>
+          <li>Listening to music</li>
+        </ul>
+      </div>
+
+     <!-- LOCATION -->
+<div id="location" class="hidden max-w-3xl mx-auto bg-white p-6 rounded-xl shadow-md">
+  <h3 class="text-xl font-bold mb-4">My Location</h3>
+
+  <div class="w-full h-64">
+    <iframe
+      class="w-full h-full rounded-xl"
+      frameborder="0"
+      referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15955.123456789012!2d121.XXXXX!3d14.XXXXX!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b0xxxxxxxxxxx%3A0xxxxxxxxxxxxxxxx!2sAntipolo%2C%201870%20Rizal%2C%20Philippines!5e0!3m2!1sen!2sph!4v1700000000000"
+      allowfullscreen
+    ></iframe>
+  </div>
+</div>
+
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-6 text-center text-gray-500 text-sm bg-gray-50">
+      © 2026 Mark Daniel M. Conzaga — Final Project
+    </footer>
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+    function showSection(sectionId) {
+      document.getElementById('details').classList.add('hidden');
+      document.getElementById('hobbies').classList.add('hidden');
+      document.getElementById('location').classList.add('hidden');
+
+      document.getElementById(sectionId).classList.remove('hidden');
+    }
+  </script>
+
+</body>
+</html>
